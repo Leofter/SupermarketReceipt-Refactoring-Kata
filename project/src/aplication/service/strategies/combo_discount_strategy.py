@@ -12,9 +12,7 @@ from src.domain.interfaces.discount_strategy import DiscountStrategy
 class ComboDiscountStrategy(DiscountStrategy):
     """Aplica desconto percentual (padrão 10%) apenas a combos completos."""
 
-    def __init__(
-        self, products: tuple[Product, ...], percentage: float = 10.0
-    ) -> None:
+    def __init__(self, products: tuple[Product, ...], percentage: float = 10.0) -> None:
         if len(products) < 2:
             raise ValueError("Combo deve possuir pelo menos 2 produtos.")
         if len(set(products)) != len(products):

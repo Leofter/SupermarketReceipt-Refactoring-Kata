@@ -19,9 +19,7 @@ from src.domain.interfaces.offer_gateway import IOfferGateway
 class CheckoutUseCase:
     """Orquestra o fechamento da compra, aplicando ofertas e gerando saída."""
 
-    def __init__(
-        self, catalog: PriceCatalog, offer_gateway: IOfferGateway
-    ) -> None:
+    def __init__(self, catalog: PriceCatalog, offer_gateway: IOfferGateway) -> None:
         self._catalog = catalog
         self._offer_gateway = offer_gateway
 
@@ -41,17 +39,13 @@ class CheckoutUseCase:
 
         for strategy in strategies:
             remaining_cart = self._build_remaining_cart(remaining)
-            discount = strategy.calculate_discount(
-                remaining_cart, self._catalog
-            )
+            discount = strategy.calculate_discount(remaining_cart, self._catalog)
             if discount is not None:
                 receipt.add_discount(discount)
                 for product, used in strategy.consumed_quantities(
                     remaining_cart
                 ).items():
-                    remaining[product] = max(
-                        0.0, remaining.get(product, 0.0) - used
-                    )
+                    remaining[product] = max(0.0, remaining.get(product, 0.0) - used)
 
         return self._build_output(receipt)
 
