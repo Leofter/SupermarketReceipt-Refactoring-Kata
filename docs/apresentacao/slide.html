@@ -355,9 +355,9 @@ subtotal                            2.78
   <h2>Decisões de arquitetura</h2>
   <div class="body cols" style="grid-template-columns:700px 1fr">
     <ol class="focus" style="justify-content:center;gap:16px">
-      <li data-f="1"><h3>Clean Architecture + SOLID</h3><p>Núcleo isolado do banco e da formatação. As dependências sempre apontam para o domínio.</p></li>
+      <li data-f="1"><h3>Clean Architecture + DDD + Hexagonal</h3><p>Núcleo isolado do banco e da formatação. As dependências sempre apontam para o domínio.</p></li>
       <li data-f="2"><h3>KISS, sem excesso de engenharia</h3><p>Só as entidades imutáveis essenciais. Sem validadores genéricos extras: os serviços confiam nos <i>type hints</i>.</p></li>
-      <li data-f="3"><h3>SQLite + SQLAlchemy com 2 tabelas</h3><p><code>products</code> e <code>offers</code>, com os produtos da oferta em JSON. Modelos ORM separados no pacote <code>model</code> evitam importação circular. Fakes em memória só nos testes.</p></li>
+      <li data-f="3"><h3>SQLite + SQLAlchemy</h3><p>Tabela de <code>products</code> e <code>offers</code>. Modelos ORM separados no pacote <code>model</code> evitam importação circular.</p></li>
       <li data-f="4"><h3>Validação na fronteira</h3><p><code>Product</code> valida nome e unidade ao ser criado. <code>CatalogRepository</code> bloqueia preço negativo antes de gravar.</p></li>
     </ol>
     <div class="stack">
